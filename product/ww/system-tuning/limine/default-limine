@@ -1,0 +1,8 @@
+# pens-scripts-hypr // ww — Working Wuff
+# Master Limine Kernel Parameters Configuration (/etc/default/limine)
+# Hardened for CachyOS / AMD Ryzen 7 8700F / NVIDIA RTX 3090 / Btrfs / NVMe
+
+ESP_PATH=/boot
+ENABLE_ENROLL_LIMINE_CONFIG=yes
+
+KERNEL_CMDLINE[default]=root=UUID=fe297947-f563-4189-b139-d741821d3087 rw rootflags=subvol=@,compress=zstd:1,ssd,discard=async,noatime,commit=120 mitigations=off nowatchdog threadirqs nvidia_drm.modeset=1 nvidia_drm.fbdev=1 nvidia.NVreg_PreserveVideoMemoryAllocations=1 nvidia.NVreg_TemporaryFilePath=/var/tmp nvidia.NVreg_EnableStreamMemOPs=1 nvidia.NVreg_RegistryDwords=OverrideMaxPerf=0x1 processor.max_cstate=5 idle=mwait amd_pstate=active amd_pstate.prefcore=1 iommu=pt amd_iommu=on rcu_nocbs=8-15 transparent_hugepage=madvise pci=noaer pcie_aspm=off zswap.enabled=1 zswap.compressor=zstd zswap.max_pool_percent=25 zswap.shrinker_enabled=1 zswap.accept_threshold_percent=90 kvm_amd.avic=1 psi=1
