@@ -243,3 +243,7 @@ __marimo__/
 !ssot/ports.env
 !ssot/**
 !ssot/
+
+# ssh topology guard (2026-12-21): whistle dots ssh config is machine-local
+# host/IP topology; kelpie is PUBLIC, never commit it
+product/whistle/dots/.ssh/
