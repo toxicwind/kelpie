@@ -1,0 +1,22 @@
+[pyprland]
+plugins = [
+  "scratchpads",
+  "expose",
+  "shift",
+  "toggle_special",
+  "magnify",
+]
+
+[scratchpads.term]
+animation = "fromTop"
+command = "ghostty --class ghostty-drop"
+class = "ghostty-drop"
+size = "75% 60%"
+max_size = "1920 1080"
+margin = 50
+
+[expose]
+include_special = false
+
+[shift]
+move_to_workspace = true

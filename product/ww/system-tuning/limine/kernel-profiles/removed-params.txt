@@ -1,0 +1,10 @@
+# removed-tokens.txt — kernel cmdline tokens deliberately removed from profiles.
+#
+# A running kernel booted BEFORE the removal still carries these tokens in
+# /proc/cmdline. The monitor treats drift consisting ONLY of these tokens as
+# DRIFT_EXPLAINED (resolves on next reboot), not unexplained DRIFT.
+#
+# Format: one token per line. Lines starting with # are comments.
+# Keep in sync with README.md "NVIDIA cmdline fixes" section.
+
+nvidia.NVreg_UsePageAttributeTable=1

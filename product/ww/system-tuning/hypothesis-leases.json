@@ -1,0 +1,260 @@
+{
+  "schema": "kelpie.hypothesis_leases.v1",
+  "host": "pens",
+  "generated_at": "2026-12-24T04:46:35.266Z",
+  "idle_gate_defaults": {
+    "max_loadavg_1m": 2,
+    "min_mem_available_gib": 32,
+    "max_nvme_swap_used_mb": 50,
+    "required_governor": "performance",
+    "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+  },
+  "leases": [
+    {
+      "id": "zswap-disabled",
+      "knob": "sys.module.zswap.parameters.enabled",
+      "probe_type": "sysfs",
+      "probe_path": "/sys/module/zswap/parameters/enabled",
+      "expected_value": "N",
+      "baseline_value": "Y",
+      "source_file": "/sys/module/zswap/parameters/enabled",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "re-win",
+      "evidence": "Proven 3/3 A/B win on pens; eliminates zswap_shrinker_scan OOM kills when zram0 is primary swap (62.4G prio 100).",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "sysctl-vm-swappiness",
+      "knob": "vm.swappiness",
+      "probe_type": "sysctl",
+      "expected_value": "60",
+      "baseline_value": "60",
+      "source_file": "/etc/sysctl.d/99-pens-tuning.conf",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "re-win",
+      "evidence": "Consolidated from 5-way lexical collision (99-zswap-vm.conf silently overrode 99-pens-tuning/99-znver4-llm/99-zram-tuning). Explicit winning live value kept.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "sysctl-vm-page-cluster",
+      "knob": "vm.page-cluster",
+      "probe_type": "sysctl",
+      "expected_value": "0",
+      "baseline_value": "3",
+      "source_file": "/etc/sysctl.d/99-pens-tuning.conf",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "re-win",
+      "evidence": "Single-page swap read for zram0; removes readahead stalls.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "sysctl-vm-vfs-cache-pressure",
+      "knob": "vm.vfs_cache_pressure",
+      "probe_type": "sysctl",
+      "expected_value": "50",
+      "baseline_value": "100",
+      "source_file": "/etc/sysctl.d/99-pens-tuning.conf",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "inverted-ablation-due",
+      "evidence": "Retained live value 50 after removing 99-zram-tuning.conf (200). Needs idle-gated A/B test (50 vs 100 vs 200).",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "sysctl-vm-dirty-ratio",
+      "knob": "vm.dirty_ratio",
+      "probe_type": "sysctl",
+      "expected_value": "10",
+      "baseline_value": "20",
+      "source_file": "/etc/sysctl.d/99-pens-tuning.conf",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "inverted-ablation-due",
+      "evidence": "Consolidated live value 10 (was 15 in 99-znver4-llm.conf, 10 in 99-zswap-vm.conf). Re-verify under NVMe writeback load.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "sysctl-vm-compaction-proactiveness",
+      "knob": "vm.compaction_proactiveness",
+      "probe_type": "sysctl",
+      "expected_value": "0",
+      "baseline_value": "20",
+      "source_file": "/etc/sysctl.d/99-pens-tuning.conf",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "inverted-ablation-due",
+      "evidence": "Consolidated live value 0 (99-pens-tuning.conf previously requested 20 but was overridden). Needs idle-gated A/B.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "sysctl-fs-inotify-max-user-watches",
+      "knob": "fs.inotify.max_user_watches",
+      "probe_type": "sysctl",
+      "expected_value": "1048576",
+      "baseline_value": "524288",
+      "source_file": "/etc/sysctl.d/99-pens-tuning.conf",
+      "last_verified": "2026-12-23",
+      "ttl_days": 30,
+      "expires_at": "2027-01-22",
+      "status": "re-win",
+      "evidence": "Commented out duplicate lines in /etc/sysctl.conf (backup: .bak-20261223-lease); /etc/sysctl.d/99-pens-tuning.conf now cleanly sets 1048576 (watches) and 65536 (instances).",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "udev-30-zram-mask",
+      "knob": "udev.30-zram.rules.mask",
+      "probe_type": "file_empty",
+      "probe_path": "/etc/udev/rules.d/30-zram.rules",
+      "expected_value": "masked-empty-0b",
+      "baseline_value": "vendor-rule",
+      "source_file": "/etc/udev/rules.d/30-zram.rules",
+      "last_verified": "2026-12-23",
+      "ttl_days": 60,
+      "expires_at": "2027-02-21",
+      "status": "re-win",
+      "evidence": "Zero-byte mask prevents vendor 30-zram.rules from overriding custom zram0 sizing/priority.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "systemd-orphan-scan-reaper-timer",
+      "knob": "systemd.user.orphan-scan-reaper.timer",
+      "probe_type": "systemd_timer_lint",
+      "probe_path": "/home/toxic/.config/systemd/user/orphan-scan-reaper.timer",
+      "expected_value": "no-wantedby-in-timer",
+      "baseline_value": "invalid-wantedby-in-timer",
+      "source_file": "/home/toxic/.config/systemd/user/orphan-scan-reaper.timer",
+      "last_verified": "2026-12-23",
+      "ttl_days": 90,
+      "expires_at": "2027-03-23",
+      "status": "re-win",
+      "evidence": "Removed invalid WantedBy=timers.target from [Timer] section; kept WantedBy=timers.target in [Install] and ran daemon-reload.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "kelpie-baseline-20260921-bore",
+      "knob": "kelpie.baseline.7.2.6-1-cachyos-bore",
+      "probe_type": "baseline_file",
+      "probe_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines/7.2.6-1-cachyos-bore-20260921.json",
+      "expected_value": "idle-gated-current-kernel",
+      "baseline_value": "ctx_switch=2.99us fork_exec=0.21ms matmul=7.20gflops",
+      "source_file": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines/7.2.6-1-cachyos-bore-20260921.json",
+      "last_verified": "2026-09-21",
+      "ttl_days": 30,
+      "expires_at": "2026-10-21",
+      "status": "expired",
+      "evidence": "Sep 21 baseline on 7.2.6-1-cachyos-bore; un-gated historical drift vs current kernel and sysctl state.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "kelpie-baseline-20260922-server",
+      "knob": "kelpie.baseline.7.2.6-1-cachyos-server",
+      "probe_type": "baseline_file",
+      "probe_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines/7.2.6-1-cachyos-server-20260922.json",
+      "expected_value": "idle-gated-current-kernel",
+      "baseline_value": "benchmarks_skipped_config_only",
+      "source_file": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines/7.2.6-1-cachyos-server-20260922.json",
+      "last_verified": "2026-09-22",
+      "ttl_days": 30,
+      "expires_at": "2026-10-22",
+      "status": "expired",
+      "evidence": "Sep 22 config-only smoke test (--skip-benchmarks); un-gated historical snapshot.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    },
+    {
+      "id": "kelpie-baseline-20261212-bore-madvise",
+      "knob": "kelpie.baseline.7.3.8-1-cachyos-bore-madvise",
+      "probe_type": "baseline_file",
+      "probe_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines/7.3.8-1-cachyos-bore-madvise-20261212.json",
+      "expected_value": "idle-gated-current-kernel",
+      "baseline_value": "ctx_switch=2.61us fork_exec=8.54ms llm_gemv=2.61gflops",
+      "source_file": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines/7.3.8-1-cachyos-bore-madvise-20261212.json",
+      "last_verified": "2026-12-12",
+      "ttl_days": 30,
+      "expires_at": "2027-01-11",
+      "status": "inverted-ablation-due",
+      "evidence": "Dec 12 baseline shows fork_exec=8.54ms (40x slower than Sep 21 0.21ms), indicating un-gated load contamination.",
+      "idle_gate": {
+        "max_loadavg_1m": 2,
+        "min_mem_available_gib": 32,
+        "max_nvme_swap_used_mb": 50,
+        "required_governor": "performance",
+        "pinned_benchmark_path": "/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/baselines"
+      }
+    }
+  ]
+}

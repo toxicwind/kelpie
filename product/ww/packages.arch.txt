@@ -1,0 +1,46 @@
+# Pens-scripts-hypr // ww — Working Wuff
+# Core Arch Linux / CachyOS Dependencies
+
+# --- Wayland & Compositor ---
+hyprland
+hyprlock
+hypridle
+xdg-desktop-portal-hyprland
+wl-clipboard
+cliphist
+grim
+slurp
+# --- Shell UI & Components ---
+quickshell-git
+wezterm
+fuzzel
+cava
+pavucontrol-qt
+playerctl
+brightnessctl
+ddcutil
+matugen
+adw-gtk-theme-git
+
+# --- Audio & Bluetooth Stack ---
+pipewire
+wireplumber
+pipewire-pulse
+pipewire-alsa
+bluez
+bluez-utils
+
+# --- Utilities & Scripting ---
+jq
+bc
+rsync
+curl
+wget
+ripgrep
+socat
+python
+python-yaml
+imagemagick
+libnotify
+foot
+kitty

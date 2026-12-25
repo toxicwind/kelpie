@@ -1,0 +1,9 @@
+-- ==============================================================================
+-- pens-scripts-hypr // ww — Working Wuff Custom Keybindings
+-- ==============================================================================
+-- ALL master keybindings are unified in: ~/.config/hypr/hyprland/keybinds.lua
+-- (Shortcut to open and edit keybinds: CTRL + SUPER + ALT + Slash)
+--
+-- Add any temporary/one-off user experimental bindings below if needed:
+-- Example:
+-- hl.bind("SUPER + ALT + Z", hl.dsp.exec_cmd("notify-send 'Hello pens-scripts'"))

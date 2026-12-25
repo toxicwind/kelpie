@@ -1,0 +1,17 @@
+[
+  {
+    "from": "ii",
+    "to": "ww",
+    "file": "bin/qs-install"
+  },
+  {
+    "from": "ii",
+    "to": "ww",
+    "file": "dots/.config/quickshell/ww/assets/images/default_wallpaper.png"
+  },
+  {
+    "from": "ii",
+    "to": "ww",
+    "file": "rename.map"
+  }
+]

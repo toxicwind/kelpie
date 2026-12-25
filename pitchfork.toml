@@ -1,0 +1,2 @@
+# kelpie pitchfork.toml — daemon table for the kelpie pen.
+# Each [daemons.<id>] uses the daemon's OWN port; never probe another daemon's port.

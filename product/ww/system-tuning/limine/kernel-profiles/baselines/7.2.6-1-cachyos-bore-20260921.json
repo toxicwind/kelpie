@@ -1,0 +1,169 @@
+{
+  "benchmarks": {
+    "ctx_switch": {
+      "iters": 10000,
+      "us_per_switch": 2.9948218001663918
+    },
+    "fork_exec": {
+      "iters": 1000,
+      "ms_per_spawn": 0.21300749899819493
+    },
+    "int_loop": {
+      "checksum": 4218024320,
+      "iters": 20000000,
+      "ns_per_iter": 70.91127735002374
+    },
+    "matmul": {
+      "best_of": true,
+      "gflops": 7.200097859090819,
+      "iters": 5,
+      "n": 1024
+    },
+    "memcpy": {
+      "best_of": true,
+      "gb_per_s": 19.363546867819814,
+      "iters": 4,
+      "mb": 256
+    }
+  },
+  "config": {
+    "cmdline": "root=UUID=fe297947-f563-4189-b139-d741821d3087 rw rootflags=subvol=@,compress=zstd:1,ssd,discard=async,noatime,commit=120 mitigations=off nowatchdog threadirqs nvidia_drm.modeset=1 nvidia_drm.fbdev=1 nvidia.NVreg_PreserveVideoMemoryAllocations=1 nvidia.NVreg_TemporaryFilePath=/var/tmp nvidia.NVreg_EnableStreamMemOPs=1 nvidia.NVreg_RegistryDwords=OverrideMaxPerf=0x1 processor.max_cstate=5 idle=mwait amd_pstate=active amd_pstate.prefcore=1 iommu=pt amd_iommu=on rcu_nocbs=8-15 transparent_hugepage=always pci=noaer pcie_aspm=off zswap.enabled=1 zswap.compressor=zstd zswap.max_pool_percent=25 zswap.shrinker_enabled=1 zswap.accept_threshold_percent=90 kvm_amd.avic=1 psi=1",
+    "cpu": {
+      "cores": 8,
+      "model": "AMD Ryzen 7 8700F 8-Core Processor",
+      "threads": 16
+    },
+    "governors": {
+      "cpu0": "powersave",
+      "cpu1": "powersave",
+      "cpu10": "powersave",
+      "cpu11": "powersave",
+      "cpu12": "powersave",
+      "cpu13": "powersave",
+      "cpu14": "powersave",
+      "cpu15": "powersave",
+      "cpu2": "powersave",
+      "cpu3": "powersave",
+      "cpu4": "powersave",
+      "cpu5": "powersave",
+      "cpu6": "powersave",
+      "cpu7": "powersave",
+      "cpu8": "powersave",
+      "cpu9": "powersave"
+    },
+    "kernel_release": "7.2.6-1-cachyos-bore",
+    "kernel_version": "#1 SMP PREEMPT_DYNAMIC Wed, 16 Sep 2026 18:34:30 +0000",
+    "loadavg": [
+      3.0859375,
+      2.22265625,
+      1.90380859375
+    ],
+    "machine": "x86_64",
+    "meminfo": {
+      "Buffers": "788 kB",
+      "Cached": "19157768 kB",
+      "HugePages_Total": "0",
+      "Hugepagesize": "2048 kB",
+      "MemAvailable": "43923748 kB",
+      "MemFree": "21134712 kB",
+      "MemTotal": "65426728 kB",
+      "SReclaimable": "4820980 kB",
+      "Shmem": "419320 kB",
+      "SwapFree": "192159052 kB",
+      "SwapTotal": "210421104 kB"
+    },
+    "nvidia_driver": "615.71.09",
+    "profile": "bore",
+    "sched_tunables": {
+      "sched_autogroup_enabled": "1",
+      "sched_bore": "1",
+      "sched_burst_cache_lifetime": "75000000",
+      "sched_burst_inherit_type": "2",
+      "sched_burst_penalty_offset": "24",
+      "sched_burst_penalty_scale": "1536",
+      "sched_burst_protect_slice_lv": "1",
+      "sched_burst_smoothness": "1",
+      "sched_cfs_bandwidth_slice_us": "5000",
+      "sched_deadline_period_max_us": "4194304",
+      "sched_deadline_period_min_us": "100",
+      "sched_energy_aware": "",
+      "sched_poc_count": "0",
+      "sched_poc_early_select": "1",
+      "sched_poc_greedy_search": "1",
+      "sched_poc_lockless_bitmap": "0",
+      "sched_poc_rr_improved": "1",
+      "sched_poc_selector": "1",
+      "sched_poc_smt_fallback": "0",
+      "sched_poc_target_sticky": "0",
+      "sched_rr_timeslice_ms": "100",
+      "sched_rt_period_us": "1000000",
+      "sched_rt_runtime_us": "1000000",
+      "sched_schedstats": "0",
+      "sched_util_clamp_max": "1024",
+      "sched_util_clamp_min": "1024",
+      "sched_util_clamp_min_rt_default": "1024"
+    },
+    "scheduler": {
+      "evidence": "kernel.sched_bore=1",
+      "name": "BORE"
+    },
+    "uptime_s": 48803.57,
+    "vm_tunables": {
+      "admin_reserve_kbytes": "8192",
+      "compact_unevictable_allowed": "1",
+      "compaction_proactiveness": "0",
+      "defrag_mode": "0",
+      "dirty_background_bytes": "0",
+      "dirty_background_ratio": "5",
+      "dirty_bytes": "0",
+      "dirty_expire_centisecs": "3000",
+      "dirty_ratio": "10",
+      "dirty_writeback_centisecs": "1500",
+      "dirtytime_expire_seconds": "43200",
+      "enable_soft_offline": "1",
+      "extfrag_threshold": "500",
+      "hugetlb_optimize_vmemmap": "0",
+      "hugetlb_shm_group": "0",
+      "laptop_mode": "0",
+      "legacy_va_layout": "0",
+      "lowmem_reserve_ratio": "256\t256\t32\t0\t0",
+      "max_map_count": "1048576",
+      "memfd_noexec": "0",
+      "memory_failure_early_kill": "0",
+      "memory_failure_recovery": "1",
+      "min_free_kbytes": "67584",
+      "min_slab_ratio": "5",
+      "min_unmapped_ratio": "1",
+      "mmap_min_addr": "65536",
+      "movable_gigantic_pages": "0",
+      "nr_hugepages": "0",
+      "nr_hugepages_mempolicy": "0",
+      "nr_overcommit_hugepages": "0",
+      "numa_stat": "1",
+      "numa_zonelist_order": "Node",
+      "oom_dump_tasks": "1",
+      "oom_kill_allocating_task": "0",
+      "overcommit_kbytes": "0",
+      "overcommit_memory": "1",
+      "overcommit_ratio": "50",
+      "page-cluster": "0",
+      "page_lock_unfairness": "5",
+      "panic_on_oom": "0",
+      "percpu_pagelist_high_fraction": "0",
+      "stat_interval": "1",
+      "swappiness": "150",
+      "unprivileged_userfaultfd": "0",
+      "user_reserve_kbytes": "131072",
+      "vfs_cache_pressure": "50",
+      "vfs_cache_pressure_denom": "100",
+      "watermark_boost_factor": "0",
+      "watermark_scale_factor": "10",
+      "zone_reclaim_mode": "0"
+    }
+  },
+  "meta": {
+    "taken_at": "2026-09-21T17:12:26.220528+00:00",
+    "tool": "kernel-audit",
+    "version": 1
+  }
+}

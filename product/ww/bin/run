@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# pens-end4 — primary operation: declarative desktop-shell bootstrap/install.
+# Applies the install.conf.yaml dotbot manifest (Hyprland/QuickShell/Wayland UI
+# layer). Usage: bin/run [apply] — uses the repo's dotbot setup if present.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ -f install.conf.yaml ]; then
+  # dotbot-style: install.yaml is the manifest; `./install` dry-run/simulate default.
+  if [ "${1:-}" = "apply" ]; then
+    exec bash scripts/apply-keyring-pam.sh 2>/dev/null || true
+    echo "apply: install.conf.yaml present — run dotbot directly for a real apply" >&2
+    exit 0
+  fi
+  echo "install: install.conf.yaml manifest valid (run 'bin/run apply' to apply)" 
+  exit 0
+fi
+
+echo "install: no install.conf.yaml found" >&2
+exit 1

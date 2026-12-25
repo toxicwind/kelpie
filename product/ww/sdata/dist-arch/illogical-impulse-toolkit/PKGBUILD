@@ -1,0 +1,12 @@
+groups=(working-wuff)
+pkgname=working-wuff-toolkit
+pkgver=1.0
+pkgrel=3
+pkgdesc='Working Wuff Toolkit Dependencies'
+arch=(any)
+license=(None)
+depends=(
+  upower
+  wtype
+  ydotool
+)

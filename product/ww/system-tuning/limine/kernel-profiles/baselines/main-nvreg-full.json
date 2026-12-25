@@ -1,0 +1,541 @@
+{
+  "benchmarks": {
+    "ctx_switch": {
+      "iters": 10000,
+      "us_per_switch": 2.895790700000589
+    },
+    "fork_exec": {
+      "iters": 1000,
+      "ms_per_spawn": 0.2544937879999907
+    },
+    "int_loop": {
+      "checksum": 4218024320,
+      "iters": 20000000,
+      "ns_per_iter": 71.18702804999657
+    },
+    "matmul": {
+      "best_of": true,
+      "gflops": 7.561762287911856,
+      "iters": 5,
+      "n": 1024
+    },
+    "memcpy": {
+      "best_of": true,
+      "gb_per_s": 28.263816511940234,
+      "iters": 4,
+      "mb": 256
+    }
+  },
+  "config": {
+    "anomaly": {
+      "btrfs": {
+        "snapshots": null,
+        "statvfs": {
+          "avail_bytes": 302899642368,
+          "total_bytes": 995807121408,
+          "used_pct": 69.6
+        }
+      },
+      "btrfs_detail": {
+        "balance": "No balance found on '/'",
+        "device_errors_nonzero": null,
+        "qgroup_count": 61,
+        "qgroups_top5_exclusive": [
+          {
+            "exclusive_bytes": 504908918784,
+            "qgroupid": "0/257",
+            "referenced_bytes": 504911388672
+          },
+          {
+            "exclusive_bytes": 12708450304,
+            "qgroupid": "0/258",
+            "referenced_bytes": 12708450304
+          },
+          {
+            "exclusive_bytes": 12220039168,
+            "qgroupid": "0/260",
+            "referenced_bytes": 12220039168
+          },
+          {
+            "exclusive_bytes": 185483264,
+            "qgroupid": "0/256",
+            "referenced_bytes": 77699485696
+          },
+          {
+            "exclusive_bytes": 129388544,
+            "qgroupid": "0/1602",
+            "referenced_bytes": 112241287168
+          }
+        ],
+        "rescan": "no rescan operation in progress",
+        "snapshot_dir_count": null,
+        "unallocated_bytes": 11812261888,
+        "usage_raw_lines": 25
+      },
+      "buddyinfo": {
+        "node0_DMA": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          2
+        ],
+        "node0_DMA32": [
+          8,
+          11,
+          7,
+          7,
+          8,
+          8,
+          8,
+          8,
+          8,
+          10,
+          642
+        ],
+        "node0_Normal": [
+          8952,
+          3912,
+          1493,
+          1213,
+          312,
+          101,
+          17,
+          8,
+          3,
+          8,
+          2600
+        ]
+      },
+      "failed_services": [],
+      "mglru": {
+        "enabled": "0x0007",
+        "min_ttl_ms": "0"
+      },
+      "nvidia_persistenced": {
+        "active": "active",
+        "restart_dropin_present": false
+      },
+      "postboot_writer_probe": {
+        "mask_present": true,
+        "vendor_rule_disables_zswap": true,
+        "vendor_rule_writes_swappiness": "150"
+      },
+      "smart": {
+        "available": false
+      },
+      "swap_layout": [
+        {
+          "device": "/dev/nvme0n1p4",
+          "priority": "10",
+          "size_kb": "144994676",
+          "type": "partition",
+          "used_kb": "0"
+        },
+        {
+          "device": "/dev/zram0",
+          "priority": "100",
+          "size_kb": "65426428",
+          "type": "partition",
+          "used_kb": "4528"
+        }
+      ],
+      "sysctl_disk_winners": {
+        "-net.core.default_qdisc": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "fq_codel"
+        },
+        "-net.ipv4.ping_group_range": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "0 2147483647"
+        },
+        "fs.file-max": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "2097152"
+        },
+        "fs.inotify.max_queued_events": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "524288"
+        },
+        "fs.inotify.max_user_instances": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "65536"
+        },
+        "fs.inotify.max_user_watches": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "1048576"
+        },
+        "fs.protected_fifos": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "fs.protected_hardlinks": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "fs.protected_regular": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "fs.protected_symlinks": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "fs.suid_dumpable": {
+          "file": "/usr/lib/sysctl.d/50-coredump.conf",
+          "value": "2"
+        },
+        "kernel.core_pattern": {
+          "file": "/usr/lib/sysctl.d/50-coredump.conf",
+          "value": "|/usr/lib/systemd/systemd-coredump %P %u %g %s %t %c %h %d %F %I"
+        },
+        "kernel.core_pipe_limit": {
+          "file": "/usr/lib/sysctl.d/50-coredump.conf",
+          "value": "16"
+        },
+        "kernel.core_uses_pid": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "kernel.kptr_restrict": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "2"
+        },
+        "kernel.nmi_watchdog": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "0"
+        },
+        "kernel.numa_balancing": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "0"
+        },
+        "kernel.pid_max": {
+          "file": "/usr/lib/sysctl.d/50-pid-max.conf",
+          "value": "4194304"
+        },
+        "kernel.printk": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "3 3 3 3"
+        },
+        "kernel.split_lock_mitigate": {
+          "file": "/usr/lib/sysctl.d/99-splitlock.conf",
+          "value": "0"
+        },
+        "kernel.sysrq": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "16"
+        },
+        "kernel.unprivileged_userns_clone": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "1"
+        },
+        "kernel.yama.ptrace_scope": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "0"
+        },
+        "net.core.netdev_max_backlog": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "4096"
+        },
+        "net.ipv4.conf.*.accept_source_route": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "0"
+        },
+        "net.ipv4.conf.*.promote_secondaries": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "net.ipv4.conf.*.rp_filter": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "2"
+        },
+        "net.ipv4.conf.default.accept_source_route": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "0"
+        },
+        "net.ipv4.conf.default.promote_secondaries": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "1"
+        },
+        "net.ipv4.conf.default.rp_filter": {
+          "file": "/usr/lib/sysctl.d/50-default.conf",
+          "value": "2"
+        },
+        "net.ipv4.ip_forward": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "1"
+        },
+        "net.ipv4.tcp_keepalive_time": {
+          "file": "/usr/lib/sysctl.d/10-arch.conf",
+          "value": "120"
+        },
+        "net.ipv6.conf.all.forwarding": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "1"
+        },
+        "vm.compaction_proactiveness": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "0"
+        },
+        "vm.dirty_background_bytes": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "67108864"
+        },
+        "vm.dirty_background_ratio": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "5"
+        },
+        "vm.dirty_bytes": {
+          "file": "/usr/lib/sysctl.d/70-cachyos-settings.conf",
+          "value": "268435456"
+        },
+        "vm.dirty_expire_centisecs": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "3000"
+        },
+        "vm.dirty_ratio": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "10"
+        },
+        "vm.dirty_writeback_centisecs": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "1500"
+        },
+        "vm.max_map_count": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "1048576"
+        },
+        "vm.nr_hugepages": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "0"
+        },
+        "vm.overcommit_memory": {
+          "file": "/etc/sysctl.d/99-znver4-llm.conf",
+          "value": "1"
+        },
+        "vm.page-cluster": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "0"
+        },
+        "vm.swappiness": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "60"
+        },
+        "vm.vfs_cache_pressure": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "50"
+        },
+        "vm.watermark_boost_factor": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "0"
+        },
+        "vm.watermark_scale_factor": {
+          "file": "/etc/sysctl.d/99-zswap-vm.conf",
+          "value": "10"
+        }
+      },
+      "thermals": {
+        "k10temp": {
+          "Tctl": 63.5
+        },
+        "mt7921_phy0": {
+          "temp1": 44.0
+        },
+        "nvidia_gpu": {
+          "power_draw_w": "54.51",
+          "temperature_c": "52"
+        },
+        "nvme": {
+          "Composite": 37.9
+        },
+        "r8169_0_c00:00": {
+          "temp1": 55.5
+        },
+        "spd5118": {
+          "temp1": 46.2
+        }
+      },
+      "vmstat": {
+        "allocstall_dma": "0",
+        "allocstall_movable": "0",
+        "allocstall_normal": "0",
+        "compact_fail": "0",
+        "compact_free_scanned": "0",
+        "compact_isolated": "0",
+        "compact_migrate_scanned": "0",
+        "compact_stall": "0",
+        "compact_success": "0",
+        "pgfault": "81102072",
+        "pgmajfault": "10313",
+        "pgmigrate_fail": "0",
+        "pgmigrate_success": "0",
+        "pgrefill": "3351",
+        "pgscan_direct": "3287",
+        "pgscan_kswapd": "0",
+        "pgsteal_direct": "2388",
+        "pgsteal_kswapd": "0",
+        "pswpin": "0",
+        "pswpout": "0",
+        "thp_collapse_alloc": "383",
+        "thp_fault_alloc": "16557",
+        "workingset_activate_anon": "85",
+        "workingset_activate_file": "161",
+        "workingset_nodereclaim": "0",
+        "workingset_refault_anon": "102",
+        "workingset_refault_file": "464"
+      },
+      "zram": {
+        "zram0": {
+          "comp_algorithm_active": "zstd",
+          "compr_data_size_bytes": null,
+          "disksize_bytes": "66996666368",
+          "mem_used_total_bytes": null,
+          "orig_data_size_bytes": null
+        }
+      },
+      "zswap": {
+        "cmdline_requested": "1",
+        "config_default_on": true,
+        "live_enabled": "Y",
+        "mismatch": false
+      }
+    },
+    "cmdline": "root=UUID=fe297947-f563-4189-b139-d741821d3087 rw rootflags=subvol=@,compress=zstd:1,ssd,discard=async,noatime,commit=120 mitigations=off nowatchdog threadirqs nvidia_drm.modeset=1 nvidia_drm.fbdev=1 nvidia.NVreg_PreserveVideoMemoryAllocations=1 nvidia.NVreg_TemporaryFilePath=/var/tmp transparent_hugepage=always amd_pstate=active amd_pstate.prefcore=1 processor.max_cstate=5 idle=mwait iommu=pt amd_iommu=on rcu_nocbs=8-15 pci=noaer pcie_aspm=off zswap.enabled=1 zswap.compressor=zstd zswap.max_pool_percent=25 zswap.shrinker_enabled=1 zswap.accept_threshold_percent=90 kvm_amd.avic=1 psi=1",
+    "cpu": {
+      "cores": 8,
+      "model": "AMD Ryzen 7 8700F 8-Core Processor",
+      "threads": 16
+    },
+    "governors": {
+      "cpu0": "powersave",
+      "cpu1": "powersave",
+      "cpu10": "powersave",
+      "cpu11": "powersave",
+      "cpu12": "powersave",
+      "cpu13": "powersave",
+      "cpu14": "powersave",
+      "cpu15": "powersave",
+      "cpu2": "powersave",
+      "cpu3": "powersave",
+      "cpu4": "powersave",
+      "cpu5": "powersave",
+      "cpu6": "powersave",
+      "cpu7": "powersave",
+      "cpu8": "powersave",
+      "cpu9": "powersave"
+    },
+    "kernel_release": "7.2.6-1-cachyos-server",
+    "kernel_version": "#1 SMP PREEMPT_DYNAMIC Wed, 16 Sep 2026 17:23:52 +0000",
+    "loadavg": [
+      3.8994140625,
+      3.46923828125,
+      2.1044921875
+    ],
+    "machine": "x86_64",
+    "meminfo": {
+      "Buffers": "21692 kB",
+      "Cached": "34360604 kB",
+      "HugePages_Total": "0",
+      "Hugepagesize": "2048 kB",
+      "MemAvailable": "50435208 kB",
+      "MemFree": "13506672 kB",
+      "MemTotal": "65426728 kB",
+      "SReclaimable": "3852900 kB",
+      "Shmem": "411908 kB",
+      "SwapFree": "210416576 kB",
+      "SwapTotal": "210421104 kB"
+    },
+    "nvidia_driver": "615.71.09",
+    "profile": "main-nvreg",
+    "sched_tunables": {
+      "sched_autogroup_enabled": "1",
+      "sched_cfs_bandwidth_slice_us": "5000",
+      "sched_deadline_period_max_us": "4194304",
+      "sched_deadline_period_min_us": "100",
+      "sched_energy_aware": "",
+      "sched_poc_count": "0",
+      "sched_poc_early_select": "1",
+      "sched_poc_greedy_search": "1",
+      "sched_poc_lockless_bitmap": "0",
+      "sched_poc_rr_improved": "1",
+      "sched_poc_selector": "1",
+      "sched_poc_smt_fallback": "0",
+      "sched_poc_target_sticky": "0",
+      "sched_rr_timeslice_ms": "100",
+      "sched_rt_period_us": "1000000",
+      "sched_rt_runtime_us": "1000000",
+      "sched_schedstats": "0",
+      "sched_util_clamp_max": "1024",
+      "sched_util_clamp_min": "1024",
+      "sched_util_clamp_min_rt_default": "1024"
+    },
+    "scheduler": {
+      "evidence": "no BORE markers; stock CachyOS scheduler assumed",
+      "name": "EEVDF"
+    },
+    "uptime_s": 596.82,
+    "vm_tunables": {
+      "admin_reserve_kbytes": "8192",
+      "compact_unevictable_allowed": "1",
+      "compaction_proactiveness": "0",
+      "defrag_mode": "0",
+      "dirty_background_bytes": "0",
+      "dirty_background_ratio": "5",
+      "dirty_bytes": "0",
+      "dirty_expire_centisecs": "3000",
+      "dirty_ratio": "10",
+      "dirty_writeback_centisecs": "1500",
+      "dirtytime_expire_seconds": "43200",
+      "enable_soft_offline": "1",
+      "extfrag_threshold": "500",
+      "hugetlb_optimize_vmemmap": "0",
+      "hugetlb_shm_group": "0",
+      "laptop_mode": "0",
+      "legacy_va_layout": "0",
+      "lowmem_reserve_ratio": "256\t256\t32\t0\t0",
+      "max_map_count": "1048576",
+      "memfd_noexec": "0",
+      "memory_failure_early_kill": "0",
+      "memory_failure_recovery": "1",
+      "min_free_kbytes": "67584",
+      "min_slab_ratio": "5",
+      "min_unmapped_ratio": "1",
+      "mmap_min_addr": "65536",
+      "movable_gigantic_pages": "0",
+      "nr_hugepages": "0",
+      "nr_hugepages_mempolicy": "0",
+      "nr_overcommit_hugepages": "0",
+      "numa_stat": "1",
+      "numa_zonelist_order": "Node",
+      "oom_dump_tasks": "1",
+      "oom_kill_allocating_task": "0",
+      "overcommit_kbytes": "0",
+      "overcommit_memory": "1",
+      "overcommit_ratio": "50",
+      "page-cluster": "0",
+      "page_lock_unfairness": "5",
+      "panic_on_oom": "0",
+      "percpu_pagelist_high_fraction": "0",
+      "stat_interval": "1",
+      "swappiness": "60",
+      "unprivileged_userfaultfd": "0",
+      "user_reserve_kbytes": "131072",
+      "vfs_cache_pressure": "50",
+      "vfs_cache_pressure_denom": "100",
+      "watermark_boost_factor": "0",
+      "watermark_scale_factor": "10",
+      "zone_reclaim_mode": "0"
+    }
+  },
+  "meta": {
+    "taken_at": "2026-09-22T18:10:55.307309+00:00",
+    "tool": "kernel-audit",
+    "version": 3
+  }
+}

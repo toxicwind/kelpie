@@ -1,0 +1,7 @@
+# Toxic / pens-scripts user - forces correct DRM perms and lets logind manage ACLs
+SUBSYSTEM=="drm", KERNEL=="card[0-9]*", GROUP="video", MODE="0660", TAG+="seat", TAG+="uaccess"
+SUBSYSTEM=="drm", KERNEL=="renderD[0-9]*", GROUP="render", MODE="0666", TAG+="seat", TAG+="uaccess"
+SUBSYSTEM=="nvidia", GROUP="video", MODE="0666"
+SUBSYSTEM=="nvidiactl", GROUP="video", MODE="0666"
+SUBSYSTEM=="nvidia-modeset", GROUP="video", MODE="0666"
+SUBSYSTEM=="drm", KERNEL=="*", GROUP="render", MODE="0666", TAG+="uaccess"

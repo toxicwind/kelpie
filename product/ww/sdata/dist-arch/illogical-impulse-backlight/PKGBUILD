@@ -1,0 +1,13 @@
+groups=(working-wuff)
+pkgname=working-wuff-backlight
+pkgver=1.0
+pkgrel=2
+pkgdesc='Working Wuff Backlight Dependencies'
+arch=(any)
+license=(None)
+depends=(
+  geoclue
+  brightnessctl
+  ddcutil
+)
+

@@ -1,0 +1,25 @@
+{
+	"name": "pens-ui",
+	"private": true,
+	"type": "module",
+	"description": "pens-ui: THE master dashboard for the whole pens. One app, one tab strip; every per-product UI is an iframe tab. Generalizes the range-ui surfaces.ts pattern to all of pens.",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build --emptyOutDir",
+		"preview": "vite preview",
+		"check": "svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"sync-ports": "bun scripts/sync-ui-ports.ts"
+	},
+	"devDependencies": {
+    "@types/bun": "^1.4.4",
+    "bun-types": "^1.4.4",
+		"@sveltejs/vite-plugin-svelte": "^5.0.3",
+		"@tsconfig/svelte": "^5.0.4",
+		"svelte": "^5.19.0",
+		"svelte-check": "^4.1.4",
+		"typescript": "^5.7.3",
+		"vite": "^6.0.11",
+		"vitest": "^3.0.5"
+	}
+}

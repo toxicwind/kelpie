@@ -1,0 +1,91 @@
+# pens-scripts-end4 // ww — Working Wuff
+# Declarative Installation & Dotfiles Manifest
+
+- defaults:
+    link:
+      relink: true
+      create: true
+      backup: true
+
+- clean:
+    ~/.config:
+      recursive: true
+    ~/.local/share:
+      recursive: true
+
+- link:
+    ~/.config/hypr: dots/.config/hypr
+    ~/.config/quickshell: dots/.config/quickshell
+    ~/.config/fish: dots/.config/fish
+    ~/.config/fuzzel: dots/.config/fuzzel
+    ~/.config/foot: dots/.config/foot
+    ~/.config/kitty: dots/.config/kitty
+    ~/.config/matugen: dots/.config/matugen
+    ~/.config/mpv: dots/.config/mpv
+    ~/.config/wlogout: dots/.config/wlogout
+    ~/.config/fontconfig: dots/.config/fontconfig
+    ~/.config/starship.toml: dots/.config/starship.toml
+    ~/.local/share/icons: dots/.local/share/icons
+    ~/.bashrc: dots/.bashrc
+    ~/.bash_profile: dots/.bash_profile
+    ~/.profile: dots/.profile
+    ~/.bashrc.env: dots/.bashrc.env
+    ~/.ripgreprc: dots/.ripgreprc
+
+    ~/.config/wezterm: dots/.config/wezterm
+- shell:
+    - description: "Install Arch/CachyOS package dependencies"
+      command: |
+        if command -v paru &>/dev/null; then
+          paru -S --needed --noconfirm --skipreview - < packages.arch.txt
+        elif command -v yay &>/dev/null; then
+          yay -S --needed --noconfirm --answerclean All --answerdiff None - < packages.arch.txt
+        elif command -v pacman &>/dev/null; then
+          sudo pacman -S --needed --noconfirm --overwrite "*" - < packages.arch.txt
+        fi
+      stdout: true
+      stderr: true
+
+    - description: "Ensure user groups (video, input, i2c)"
+      command: |
+        for grp in video input i2c; do
+          if getent group "$grp" >/dev/null; then
+            sudo usermod -aG "$grp" "$USER" 2>/dev/null || true
+          fi
+        done
+      stdout: true
+
+    - description: "Configure uinput & i2c udev rules"
+      command: |
+        if [ ! -f /etc/modules-load.d/i2c-dev.conf ]; then
+          echo "i2c-dev" | sudo tee /etc/modules-load.d/i2c-dev.conf >/dev/null 2>&1 || true
+        fi
+        sudo modprobe i2c-dev 2>/dev/null || true
+        sudo modprobe uinput 2>/dev/null || true
+      stdout: true
+
+    - description: "Enable core system services (bluetooth, ydotool)"
+      command: |
+        sudo systemctl enable --now bluetooth 2>/dev/null || true
+        systemctl --user enable --now ydotool 2>/dev/null || true
+      stdout: true
+
+    - description: "Configure GTK / GNOME dark theme & fonts"
+      command: |
+        if command -v gsettings &>/dev/null; then
+          gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+          gsettings set org.gnome.desktop.interface font-name 'Google Sans Flex Medium 11 @opsz=11,wght=500' 2>/dev/null || true
+        fi
+        if command -v kwriteconfig6 &>/dev/null; then
+          kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Darkly 2>/dev/null || true
+        fi
+      stdout: true
+
+    - description: "Verify Quickshell Python venv"
+      command: |
+        VENV_DIR="$HOME/.local/state/quickshell/.venv"
+        if [ ! -d "$VENV_DIR" ] && command -v uv &>/dev/null; then
+          uv venv "$VENV_DIR" --prompt .venv
+          uv pip install -r sdata/uv/requirements.txt --python "$VENV_DIR" 2>/dev/null || true
+        fi
+      stdout: true

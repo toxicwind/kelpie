@@ -1,0 +1,216 @@
+import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Wayland
+import Quickshell.Io
+import "../../"  // for Looks, Config, Persistent
+
+Item {
+    id: root
+    property bool visible: false
+    property var apps: Config.macLauncher?.apps || []
+    property var filteredApps: apps
+    property int selectedIndex: 0
+    property string searchText: ""
+
+    // Theme via Looks.qml (matugen)
+    property var theme: Looks ? {
+        bg: Looks.background || "#1a1a2e",
+        surface: Looks.surface || "#16213e",
+        surfaceHover: Looks.primaryContainer || "#0f3460",
+        accent: Looks.primary || "#e94560",
+        text: Looks.onBackground || "#eaeaea",
+        textMuted: Looks.outline || "#a0a0a0",
+        border: Looks.outlineVariant || "#2a2a4a",
+        shadow: Qt.rgba(0,0,0,0.5)
+    } : {
+        bg: "#1a1a2e", surface: "#16213e", surfaceHover: "#0f3460",
+        accent: "#e94560", text: "#eaeaea", textMuted: "#a0a0a0",
+        border: "#2a2a4a", shadow: Qt.rgba(0,0,0,0.5)
+    }
+
+    function filterApps(query) {
+        searchText = query.toLowerCase()
+        filteredApps = !searchText ? apps : apps.filter(a =>
+            a.name.toLowerCase().includes(searchText) ||
+            a.category.toLowerCase().includes(searchText) ||
+            a.exec.toLowerCase().includes(searchText)
+        )
+        selectedIndex = 0
+    }
+
+    function launchApp(index) {
+        if (index < 0 || index >= filteredApps.length) return
+        const app = filteredApps[index]
+        Quickshell.execDetached(["setsid", "-f", "sh", "-c", app.exec])
+        visible = false
+        searchText = ""
+        filteredApps = apps
+        selectedIndex = 0
+        // Update Persistent state
+        if (Persistent && Persistent.macLauncherRecent) {
+            const recent = Persistent.macLauncherRecent || []
+            const updated = [app.desktopId, ...recent.filter(id => id !== app.desktopId)].slice(0, 10)
+            Persistent.macLauncherRecent = updated
+        }
+    }
+
+    function toggle() {
+        visible = !visible
+        if (visible) {
+            filteredApps = apps
+            selectedIndex = 0
+            searchText = ""
+            if (Persistent) {
+                const recent = Persistent.macLauncherRecent || []
+                // Optionally sort by recency
+            }
+        }
+    }
+
+    IpcHandler {
+        target: root
+        property: "visible"
+    }
+
+    WaylandWindow {
+        visible: root.visible
+        layer: Layer.Overlay
+        keyboardFocus: true
+        width: Screen.width
+        height: Screen.height
+        color: "transparent"
+        closeOnDismiss: false
+
+        Rectangle {
+            anchors.fill: parent
+            color: Qt.rgba(0, 0, 0, 0.7)
+
+            MouseArea {
+                anchors.fill: parent
+                onClicked: root.toggle()
+            }
+
+            Rectangle {
+                anchors.centerIn: parent
+                width: Math.min(parent.width * 0.8, 1200)
+                height: Math.min(parent.height * 0.8, 800)
+                color: root.theme.surface
+                radius: 24
+                border.color: root.theme.border
+                border.width: 1
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 24
+                    spacing: 16
+
+                    TextInput {
+                        Layout.fillWidth: true
+                        height: 48
+                        font.pixelSize: 18
+                        color: root.theme.text
+                        placeholderText: "Search " + root.apps.length + " applications..."
+                        placeholderTextColor: root.theme.textMuted
+                        text: root.searchText
+                        onTextChanged: root.filterApps(text)
+                        Keys.onEscapePressed: root.toggle()
+                        Keys.onReturnPressed: root.launchApp(root.selectedIndex)
+                        Keys.onDownPressed: root.selectedIndex = Math.min(root.filteredApps.length - 1, root.selectedIndex + 1)
+                        Keys.onUpPressed: root.selectedIndex = Math.max(0, root.selectedIndex - 1)
+                        Component.onCompleted: forceActiveFocus()
+                    }
+
+                    GridView {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        cellWidth: 140
+                        cellHeight: 160
+                        model: root.filteredApps
+                        currentIndex: root.selectedIndex
+                        clip: true
+
+                        highlight: Rectangle {
+                            color: root.theme.surfaceHover
+                            radius: 16
+                            border.color: root.theme.accent
+                            border.width: 2
+                        }
+
+                        delegate: Rectangle {
+                            width: 140
+                            height: 160
+                            color: GridView.isCurrentItem ? root.theme.surfaceHover : "transparent"
+                            radius: 16
+
+                            Column {
+                                anchors.centerIn: parent
+                                spacing: 8
+
+                                Rectangle {
+                                    width: 64
+                                    height: 64
+                                    radius: 16
+                                    color: modelData.color || root.theme.accent
+                                    anchors.horizontalCenter: parent.horizontalCenter
+
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: (modelData.name || "?").charAt(0).toUpperCase()
+                                        font.pixelSize: 28
+                                        font.bold: true
+                                        color: "white"
+                                    }
+                                }
+
+                                Text {
+                                    text: modelData.name || "Unknown"
+                                    font.pixelSize: 12
+                                    color: GridView.isCurrentItem ? root.theme.text : root.theme.textMuted
+                                    horizontalAlignment: Text.AlignHCenter
+                                    width: 120
+                                    elide: Text.ElideRight
+                                }
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onEntered: root.selectedIndex = index
+                                onClicked: root.launchApp(index)
+                            }
+                        }
+
+                        Keys.onPressed: (event) => {
+                            const cols = Math.floor(width / cellWidth)
+                            if (event.key === Qt.Key_Left) root.selectedIndex = Math.max(0, root.selectedIndex - 1)
+                            else if (event.key === Qt.Key_Right) root.selectedIndex = Math.min(root.filteredApps.length - 1, root.selectedIndex + 1)
+                            else if (event.key === Qt.Key_Up) root.selectedIndex = Math.max(0, root.selectedIndex - cols)
+                            else if (event.key === Qt.Key_Down) root.selectedIndex = Math.min(root.filteredApps.length - 1, root.selectedIndex + cols)
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 16
+
+                        Text {
+                            text: root.filteredApps.length + " apps · Ryzen 8700F · RTX 3090 · June 2026 models"
+                            color: root.theme.textMuted
+                            font.pixelSize: 11
+                        }
+
+                        Item { Layout.fillWidth: true }
+
+                        Text {
+                            text: "SPACE toggle · ↑↓←→ navigate · ENTER launch"
+                            color: root.theme.textMuted
+                            font.pixelSize: 11
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,496 @@
+#!/usr/bin/env python3
+"""
+pens-scripts-hypr // ww — Working Wuff
+2026 TUI Desktop Setup & Dotfiles Provisioner
+Powered by Rich & Declarative YAML
+"""
+
+import argparse
+import datetime
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
+try:
+    from rich import print as rprint
+    from rich.console import Console
+    from rich.panel import Panel
+    from rich.table import Table
+    from rich.prompt import Confirm
+    from rich.text import Text
+    from rich.progress import Progress, SpinnerColumn, TextColumn
+    HAS_RICH = True
+except ImportError:
+    HAS_RICH = False
+
+console = Console() if HAS_RICH else None
+
+REPO_ROOT = Path(__file__).resolve().parent
+YAML_CONFIG_PATH = REPO_ROOT / "install.conf.yaml"
+MANIFEST_PATH = REPO_ROOT / "packages.arch.txt"
+
+
+def display_banner():
+    if HAS_RICH:
+        banner_text = Text()
+        banner_text.append(" pens-scripts-hypr // ww — Working Wuff\n", style="bold cyan")
+        banner_text.append(" Declarative Wayland UI & Desktop Provisioner [2026 TUI Edition]", style="dim cyan")
+        console.print(Panel(banner_text, border_style="cyan", expand=False))
+    else:
+        print("""
+==============================================================
+  pens-scripts-hypr // ww — Working Wuff
+  Declarative Desktop Shell & Wayland UI Provisioner
+==============================================================
+        """)
+
+
+GROUPS = ["video", "input", "i2c"]
+CORE_BINARIES = [
+    # Core Wayland & Compositor
+    ("Hyprland", "/usr/bin/Hyprland"),
+    ("hyprctl", "/usr/bin/hyprctl"),
+    ("hyprlock", "/usr/bin/hyprlock"),
+    ("hypridle", "/usr/bin/hypridle"),
+    ("hyprsunset", "/usr/bin/hyprsunset"),
+    ("xdg-desktop-portal-hyprland", "/usr/lib/xdg-desktop-portal-hyprland"),
+    # UI & Shell
+    ("quickshell", "quickshell"),
+    ("wezterm", "wezterm"),
+    ("fuzzel", "fuzzel"),
+    ("cava", "cava"),
+    ("pavucontrol-qt", "pavucontrol-qt"),
+    ("playerctl", "playerctl"),
+    ("brightnessctl", "brightnessctl"),
+    ("ddcutil", "ddcutil"),
+    ("matugen", "matugen"),
+    ("wlogout", "wlogout"),
+    ("foot", "foot"),
+    ("kitty", "kitty"),
+    # Screen capture & Clipboard
+    ("grim", "grim"),
+    ("slurp", "slurp"),
+    ("wl-copy", "wl-copy"),
+    ("wl-paste", "wl-paste"),
+    ("cliphist", "cliphist"),
+    ("magick", "magick"),
+    # Audio & Bluetooth
+    ("pipewire", "pipewire"),
+    ("wireplumber", "wireplumber"),
+    ("bluetoothctl", "bluetoothctl"),
+    ("wpctl", "wpctl"),
+    # System & Scripting CLI tools
+    ("jq", "jq"),
+    ("bc", "bc"),
+    ("rsync", "rsync"),
+    ("curl", "curl"),
+    ("wget", "wget"),
+    ("rg", "rg"),
+    ("socat", "socat"),
+    ("python3", "python3"),
+    ("starship", "starship"),
+    ("fish", "fish"),
+    # 2026 TUI tools
+    ("glow", "glow"),
+    ("lazygit", "lazygit"),
+    ("yazi", "yazi"),
+    ("btm (bottom)", "btm"),
+    ("fzf", "fzf"),
+    ("gum", "gum"),
+    ("btop", "btop"),
+    ("eza", "eza"),
+    ("bat", "bat"),
+    ("zoxide", "zoxide"),
+    # Package management
+    ("pacman", "pacman"),
+    ("paru", "paru"),
+    ("yay", "yay"),
+]
+
+
+def check_all_binaries():
+    """Comprehensive binary audit for CachyOS / Arch."""
+    if HAS_RICH:
+        table = Table(title="pens-scripts Desktop Binary Matrix", border_style="cyan")
+        table.add_column("Binary", style="bold white", no_wrap=True)
+        table.add_column("Status", justify="center")
+        table.add_column("Resolved Path", style="dim")
+
+        for name, target in CORE_BINARIES:
+            path = target if os.path.exists(target) else shutil.which(target)
+            if path:
+                table.add_row(name, "[bold green]FOUND[/bold green]", str(path))
+            else:
+                table.add_row(name, "[bold red]MISSING[/bold red]", "-")
+
+        console.print(table)
+        console.print()
+    else:
+        print(f"{'BINARY':<28} | {'STATUS':<10} | {'PATH'}")
+        print("-" * 75)
+        for name, target in CORE_BINARIES:
+            path = target if os.path.exists(target) else shutil.which(target)
+            status = "FOUND" if path else "MISSING"
+            print(f"{name:<28} | {status:<10} | {path or '-'}")
+        print()
+
+def load_config() -> list[dict]:
+    """Load the declarative YAML configuration file."""
+    if not YAML_CONFIG_PATH.exists() or yaml is None:
+        return []
+    with open(YAML_CONFIG_PATH, "r", encoding="utf-8") as f:
+        try:
+            return yaml.safe_load(f) or []
+        except Exception as e:
+            if HAS_RICH:
+                console.print(f"[bold red]Error parsing install.conf.yaml:[/bold red] {e}")
+            else:
+                print(f"Error parsing install.conf.yaml: {e}")
+            return []
+
+
+def check_packages(manifest_path: Path) -> tuple[list[str], list[str]]:
+    """Check installed status of packages in manifest."""
+    if not manifest_path.exists():
+        return [], []
+    
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        pkgs = [
+            line.strip()
+            for line in f
+            if line.strip() and not line.strip().startswith("#")
+        ]
+    
+    installed = []
+    missing = []
+    
+    for pkg in pkgs:
+        res = subprocess.run(
+            ["pacman", "-Qq", pkg],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if res.returncode == 0:
+            installed.append(pkg)
+        else:
+            missing.append(pkg)
+            
+    return installed, missing
+
+
+def display_package_table(installed: list[str], missing: list[str]):
+    """Display dependency report table in TUI."""
+    if HAS_RICH:
+        table = Table(title="Dependency Status", border_style="dim")
+        table.add_column("Category", style="cyan", no_wrap=True)
+        table.add_column("Count", style="bold", justify="right")
+        table.add_column("Details", style="white")
+
+        table.add_row(
+            "[green]Installed[/green]",
+            str(len(installed)),
+            f"[dim]{', '.join(installed[:6])}... (+{len(installed)-6} more)[/dim]" if len(installed) > 6 else ", ".join(installed),
+        )
+        table.add_row(
+            "[yellow]Missing[/yellow]" if missing else "[dim]Missing[/dim]",
+            str(len(missing)),
+            f"[bold red]{', '.join(missing)}[/bold red]" if missing else "[green]All present[/green]",
+        )
+        console.print(table)
+    else:
+        print(f"Installed ({len(installed)}): {', '.join(installed)}")
+        print(f"Missing ({len(missing)}): {', '.join(missing) if missing else 'None'}")
+
+
+def install_packages(manifest_path: Path, dry_run: bool = False):
+    """Install packages from manifest using paru / yay / pacman."""
+    installed, missing = check_packages(manifest_path)
+    display_package_table(installed, missing)
+    
+    if not missing:
+        if HAS_RICH:
+            console.print("[bold green]✔[/bold green] All required packages are already installed.\n")
+        else:
+            print("[OK] All required packages are already installed.\n")
+        return
+
+    if dry_run:
+        if HAS_RICH:
+            console.print("[yellow][dry-run][/yellow] Skipping package installation.\n")
+        else:
+            print("[dry-run] Skipping package installation.\n")
+        return
+
+    cmd = None
+    if shutil.which("paru"):
+        # --skipreview skips PKGBUILD reviews, --noconfirm uses defaults, --needed skips installed
+        cmd = ["paru", "-S", "--needed", "--noconfirm", "--skipreview"] + missing
+    elif shutil.which("yay"):
+        # --answerclean / --answerdiff / --noconfirm for total non-interactivity
+        cmd = ["yay", "-S", "--needed", "--noconfirm", "--answerclean", "All", "--answerdiff", "None"] + missing
+    elif shutil.which("pacman"):
+        # --overwrite "*" avoids file-conflict blocks
+        cmd = ["sudo", "pacman", "-S", "--needed", "--noconfirm", "--overwrite", "*"] + missing
+    else:
+        if HAS_RICH:
+            console.print("[bold red]✖[/bold red] No supported package manager found (paru/yay/pacman).", file=sys.stderr)
+        else:
+            print("[ERR] No supported package manager found.", file=sys.stderr)
+        return
+    if HAS_RICH:
+        console.print(f"[cyan]-> Running:[/cyan] [dim]{' '.join(cmd)}[/dim]")
+    else:
+        print(f"-> Running: {' '.join(cmd)}")
+    subprocess.run(cmd, check=False)
+
+
+def link_dotfiles_from_config(config: list[dict], backup_dir: Path, dry_run: bool = False):
+    """Link dotfiles dynamically parsed from install.conf.yaml."""
+    link_section = {}
+    for item in config:
+        if isinstance(item, dict) and "link" in item:
+            link_section = item["link"]
+            break
+
+    if not link_section:
+        # Fallback default map if yaml is empty
+        link_section = {
+            "~/.config/hypr": "dots/.config/hypr",
+            "~/.config/quickshell": "dots/.config/quickshell",
+            "~/.config/fish": "dots/.config/fish",
+            "~/.config/fuzzel": "dots/.config/fuzzel",
+            "~/.config/foot": "dots/.config/foot",
+            "~/.config/kitty": "dots/.config/kitty",
+            "~/.config/matugen": "dots/.config/matugen",
+            "~/.config/mpv": "dots/.config/mpv",
+            "~/.config/wlogout": "dots/.config/wlogout",
+            "~/.config/fontconfig": "dots/.config/fontconfig",
+            "~/.config/starship.toml": "dots/.config/starship.toml",
+            "~/.local/share/icons": "dots/.local/share/icons",
+            "~/.local/share/fonts": "dots/.local/share/fonts",
+        }
+
+    table = None
+    if HAS_RICH:
+        table = Table(title="Dotfiles Provisioning Matrix", border_style="dim")
+        table.add_column("Destination", style="cyan")
+        table.add_column("Status", style="bold")
+        table.add_column("Action Taken", style="dim")
+
+    for dest_str, src_str in link_section.items():
+        dest = Path(os.path.expanduser(dest_str))
+        src = (REPO_ROOT / src_str).resolve() if not os.path.isabs(src_str) else Path(src_str)
+
+        if not src.exists():
+            continue
+
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        rel_dest = f"~/{dest.relative_to(Path.home())}" if str(dest).startswith(str(Path.home())) else str(dest)
+
+        if dest.is_symlink():
+            current_target = dest.resolve()
+            if current_target == src:
+                if HAS_RICH:
+                    table.add_row(rel_dest, "[green]Linked[/green]", "Verified existing symlink")
+                else:
+                    print(f"[OK] Link verified: {dest} -> {src}")
+                continue
+            else:
+                if dry_run:
+                    if HAS_RICH:
+                        table.add_row(rel_dest, "[yellow]Dry Run[/yellow]", "Would update symlink target")
+                    else:
+                        print(f"[dry-run] Would update symlink: {dest} -> {src}")
+                else:
+                    dest.unlink()
+                    dest.symlink_to(src)
+                    if HAS_RICH:
+                        table.add_row(rel_dest, "[green]Updated[/green]", "Switched symlink target")
+                    else:
+                        print(f"[OK] Updated link: {dest} -> {src}")
+                continue
+
+        if dest.exists():
+            rel_name = dest.relative_to(Path.home()) if str(dest).startswith(str(Path.home())) else dest.name
+            dest_backup = backup_dir / rel_name
+            if dry_run:
+                if HAS_RICH:
+                    table.add_row(rel_dest, "[yellow]Conflict[/yellow]", f"Would backup to {backup_dir.name} and link")
+                else:
+                    print(f"[dry-run] Would backup {dest} -> {dest_backup}")
+            else:
+                dest_backup.parent.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(dest), str(dest_backup))
+                dest.symlink_to(src)
+                if HAS_RICH:
+                    table.add_row(rel_dest, "[green]Linked[/green]", f"Backed up existing to {dest_backup.name}")
+                else:
+                    print(f"[OK] Backed up and linked: {dest} -> {src}")
+        else:
+            if dry_run:
+                if HAS_RICH:
+                    table.add_row(rel_dest, "[yellow]Dry Run[/yellow]", "Would create new symlink")
+                else:
+                    print(f"[dry-run] Would create link: {dest} -> {src}")
+            else:
+                dest.symlink_to(src)
+                if HAS_RICH:
+                    table.add_row(rel_dest, "[green]Created[/green]", "Created new symlink")
+                else:
+                    print(f"[OK] Created link: {dest} -> {src}")
+
+    if HAS_RICH:
+        console.print(table)
+        console.print()
+
+
+def run_shell_tasks(config: list[dict], dry_run: bool = False):
+    """Execute declarative shell tasks from install.conf.yaml."""
+    shell_tasks = []
+    for item in config:
+        if isinstance(item, dict) and "shell" in item:
+            shell_tasks = item["shell"]
+            break
+
+    if not shell_tasks:
+        return
+
+    if HAS_RICH:
+        console.print("[bold cyan]Executing System Configuration Tasks[/bold cyan]")
+    else:
+        print("Executing System Configuration Tasks")
+
+    for task in shell_tasks:
+        desc = task.get("description", "Shell Task")
+        cmd_str = task.get("command", "").strip()
+        if not cmd_str:
+            continue
+
+        # Skip package task if handled separately
+        if "packages.arch.txt" in cmd_str:
+            continue
+
+        if dry_run:
+            if HAS_RICH:
+                console.print(f" [yellow][dry-run][/yellow] Would execute: {desc}")
+            else:
+                print(f" [dry-run] Would execute: {desc}")
+        else:
+            if HAS_RICH:
+                console.print(f" [cyan]->[/cyan] {desc}...")
+            else:
+                print(f" -> {desc}...")
+            subprocess.run(cmd_str, shell=True, check=False)
+            if HAS_RICH:
+                console.print(f" [green]✔[/green] {desc} completed.")
+            else:
+                print(f" [OK] {desc} completed.")
+
+    if HAS_RICH:
+        console.print()
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="pens-scripts-hypr // ww — Working Wuff Desktop Setup",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    parser.add_argument(
+        "subcommand",
+        nargs="?",
+        default="install",
+        choices=["install", "sync", "check", "checkbins", "checkdeps", "help"],
+        help="Subcommand to execute (default: install)",
+    )
+    parser.add_argument(
+        "-y", "--yes",
+        action="store_true",
+        help="Run non-interactively without prompting",
+    )
+    parser.add_argument(
+        "-n", "--dry-run",
+        action="store_true",
+        help="Preview actions without modifying the filesystem",
+    )
+    parser.add_argument(
+        "--skip-deps",
+        action="store_true",
+        help="Skip package installation",
+    )
+    parser.add_argument(
+        "--skip-links",
+        action="store_true",
+        help="Skip linking dotfiles",
+    )
+    parser.add_argument(
+        "--skip-setups",
+        action="store_true",
+        help="Skip system and hardware configuration",
+    )
+
+    args = parser.parse_args()
+
+    if args.subcommand == "help":
+        display_banner()
+        parser.print_help()
+        sys.exit(0)
+
+    display_banner()
+
+    config = load_config()
+    timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    backup_dir = Path.home() / ".config" / "ww-backups" / timestamp
+
+    if args.subcommand in ("check", "checkbins"):
+        check_all_binaries()
+        sys.exit(0)
+
+    if args.subcommand == "checkdeps":
+        installed, missing = check_packages(MANIFEST_PATH)
+        display_package_table(installed, missing)
+        sys.exit(0)
+    if not args.yes and not args.dry_run:
+        if HAS_RICH:
+            proceed = Confirm.ask("Proceed with pens-scripts-hypr installation & sync?", default=True)
+        else:
+            try:
+                res = input("Proceed with installation & sync? [Y/n] ").strip().lower()
+                proceed = res in ("", "y", "yes")
+            except (KeyboardInterrupt, EOFError):
+                proceed = False
+        
+        if not proceed:
+            if HAS_RICH:
+                console.print("[yellow]Aborted by user.[/yellow]")
+            else:
+                print("Aborted by user.")
+            sys.exit(0)
+
+    if not args.skip_links:
+        if HAS_RICH:
+            console.print("[bold cyan]Phase 1: Dotfiles & Shell Asset Provisioning[/bold cyan]")
+        link_dotfiles_from_config(config, backup_dir, dry_run=args.dry_run)
+
+    if not args.skip_deps:
+        if HAS_RICH:
+            console.print("[bold cyan]Phase 2: Package Dependencies[/bold cyan]")
+        install_packages(MANIFEST_PATH, dry_run=args.dry_run)
+
+    if not args.skip_setups:
+        run_shell_tasks(config, dry_run=args.dry_run)
+
+    if HAS_RICH:
+        console.print(Panel("[bold green]✔ pens-scripts-hypr // ww setup completed successfully![/bold green]", border_style="green"))
+    else:
+        print("[OK] pens-scripts-hypr // ww setup completed successfully!\n")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,13 @@
+hl.bind("SUPER + code:36", hl.dsp.exec_cmd("wezterm"))
+
+-- Mac Launcher keybinds (custom)
+hl.keybind("SUPER", "Space", function()
+    os.execute("qs -c ww ipc call macLauncher toggle")
+end, "Toggle Mac app grid")
+hl.keybind("SUPER_SHIFT", "Space", function()
+    os.execute("qs -c ww ipc call macLauncher toggle")  -- same toggle, but you could add spotlight later
+end, "Toggle Mac spotlight (same)")
+hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal or "wezterm"))
+
+-- Force Super+Enter to launch WezTerm
+hl.bind("SUPER + Return", hl.dsp.exec_cmd(terminal or "wezterm"))

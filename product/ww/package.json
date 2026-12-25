@@ -1,0 +1,29 @@
+{
+  "name": "ww-working-wuff",
+  "version": "1.0.0",
+  "description": "The pens's visual desktop shell — an Australian-kelpie-themed fork of end-4's dots-hyprland, hardened for CachyOS / AMD Ryzen 7 8700F / RTX 3090",
+  "license": "MIT",
+  "author": "toxicwind",
+  "type": "module",
+  "bin": {
+    "ww-diagnose": "./diagnose/run.sh",
+    "ww-install": "./setup/install.sh",
+    "ww-deploy": "./deploy/run.sh"
+  },
+  "scripts": {
+    "dev": "bun --hot run ./scripts/dev-server.ts",
+    "test": "bun test",
+    "typecheck": "tsgo --noEmit -p tsconfig.json",
+    "lint": "biome check .",
+    "fmt": "biome format --write .",
+    "build": "bun build ./lib/index.ts --outdir ./dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/bun": "^1.1.0",
+    "bun-types": "^1.1.0",
+    "typescript": "^5.4.0",
+    "@biomejs/biome": "^1.8.0"
+  },
+  "private": true
+}

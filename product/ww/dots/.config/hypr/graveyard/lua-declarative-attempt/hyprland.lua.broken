@@ -1,0 +1,19 @@
+-- ~/.config/hypr/hyprland.lua
+local hl = require("hl")
+
+-- Window rules
+hl.window_rule({ match = { title = "neofetch" }, float = true, center = true, size = { 790, 350 } })
+hl.window_rule({ match = { title = "chat.openai.com_/" }, center = true, size = { 800, 600 } })
+hl.window_rule({ match = { title = "web.whatsapp.com_/" }, center = true, size = { 750, 700 } })
+hl.window_rule({ match = { title = "ncmpcpp" }, float = true, center = true, size = { 1275, 620 } })
+hl.window_rule({ match = { class = "thunar" }, opacity = { active = 1.0, inactive = 1.0 } })
+hl.window_rule({ match = { class = "VSCodium" }, opacity = { active = 1.0, inactive = 1.0 } })
+hl.window_rule({ match = { title = "File Upload" }, size = { 750, 750 }, center = true })
+
+-- Layer rules
+hl.layer_rule({ match = { namespace = "waybar" }, blur = true, ignore_alpha = 0.0 })
+hl.layer_rule({ match = { namespace = "notifications" }, blur = true, ignore_alpha = 0.0 })
+hl.layer_rule({ match = { namespace = "nwg-dock" }, blur = true, ignore_alpha = 1.0 })
+
+-- Source old conf for stuff not yet migrated (transitional)
+hl.source("~/.config/hypr/hyprland.conf")

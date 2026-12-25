@@ -1,0 +1,12 @@
+groups=(working-wuff)
+pkgname=working-wuff-hyprland
+pkgver=1.0
+pkgrel=5
+pkgdesc='Working Wuff Hyprland relatated packages'
+arch=(any)
+license=(None)
+depends=(
+  hyprland
+  hyprsunset
+  wl-clipboard
+)

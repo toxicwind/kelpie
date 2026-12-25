@@ -1,0 +1,103 @@
+-- ~/.config/hypr/hyprland.lua
+-- MAX LEVEL MERGED 2026 CONFIG
+-- Synthesized from the best public maximal (not minimal) examples:
+--   - end-4/dots-hyprland (best modular + custom override system)
+--   - mylinuxforwork/dotfiles (ML4W) — excellent sectioning + hyprmod integration
+--   - colonelpanic8 advanced dynamic loader patterns
+--   - Official hyprwm/Hyprland example (curves, springs, hl.* best practices)
+--   - Rich community rules (end-4 style comprehensive window/layer rules)
+--   + Your existing powerful custom rules, scripts, and settings
+--
+-- Philosophy: Maximal, fluid, power-user, maintainable.
+-- Keep heavy declarative settings in hyprmod (hyprland-gui.conf) where possible.
+-- Use this Lua for dynamic logic, complex rules, events, and your hand-crafted power.
+
+-- ==================== LOADER (best of end-4 + ML4W + advanced discovery) ====================
+
+local HOME = os.getenv("HOME")
+local config_dir = HOME .. "/.config/hypr"
+
+local function file_exists(path)
+    local f = io.open(path, "r")
+    if f then f:close() return true end
+    return false
+end
+
+-- Robust package.path setup (merged colonelpanic8 + end-4 style)
+local function setup_paths()
+    local dir = config_dir
+    local source = debug.getinfo(1, "S").source
+    if source:sub(1, 1) == "@" then
+        source = source:sub(2)
+        local d = source:match("^(.*)/[^/]*$")
+        if d and d ~= "" then dir = d end
+    end
+
+    package.path = table.concat({
+        dir .. "/hyprland/?.lua",
+        dir .. "/hyprland/?/init.lua",
+        dir .. "/lua/?.lua",
+        dir .. "/custom/?.lua",
+        package.path,
+    }, ";")
+    return dir
+end
+
+local main_dir = setup_paths()
+
+-- ==================== CORE INTERNAL ====================
+require("hyprland.lib")          -- helpers
+
+-- ==================== ENVIRONMENT & EARLY STUFF ====================
+require("hyprland.env")
+if file_exists(config_dir .. "/custom/env.lua") then require("custom.env") end
+
+-- ==================== CORE CONFIG (max fluid + maximal) ====================
+require("hyprland.general")
+require("hyprland.decoration")
+require("hyprland.animations")   -- the good fluid curves + springs
+require("hyprland.input")
+require("hyprland.gestures")
+
+-- ==================== RULES (your rules + end-4 level comprehensive) ====================
+require("hyprland.rules")
+
+-- ==================== EXEC + AUTOSTART ====================
+require("hyprland.execs")
+
+-- ==================== KEYBINDS (your big set + maximal additions) ====================
+require("hyprland.keybinds")
+
+-- ==================== COLORS / THEME ====================
+require("hyprland.colors")
+
+-- ==================== HYPROMOD / BLUE MAN CZ INTEGRATION (we already wired this) ====================
+if file_exists(config_dir .. "/hyprland/hyprland-gui.lua") then
+    require("hyprland.hyprland-gui")
+end
+
+-- ==================== CUSTOM OVERRIDES (your personal maximal stuff lives here) ====================
+if file_exists(config_dir .. "/custom/general.lua")   then require("custom.general")   end
+if file_exists(config_dir .. "/custom/rules.lua")     then require("custom.rules")     end
+if file_exists(config_dir .. "/custom/keybinds.lua")  then require("custom.keybinds")  end
+if file_exists(config_dir .. "/custom/execs.lua")     then require("custom.execs")     end
+
+-- nwg-displays / dynamic monitor support (common in top rices)
+if file_exists(config_dir .. "/monitors.lua") then require("monitors") end
+if file_exists(config_dir .. "/workspaces.lua") then require("workspaces") end
+
+-- ==================== SHELL / VISUAL OVERRIDES ====================
+if file_exists(config_dir .. "/hyprland/shellOverrides/main.lua") then
+    require("hyprland.shellOverrides.main")
+end
+
+-- ==================== FINAL POWER USER / EVENT DRIVEN STUFF ====================
+require("hyprland.events")
+
+-- ==================== TRANSITIONAL BRIDGE (critical for maximal functionality) ====================
+-- The old hyprland.conf contains your huge set of binds, exec-once, monitors, etc.
+-- We source it here so you keep full power while we gradually migrate more to the new Lua system.
+-- Lua-defined settings (animations, rules, general) generally take precedence or merge.
+hl.source("~/.config/hypr/hyprland.conf")
+
+print("[hyprland.lua] MAX LEVEL merged config loaded successfully (with legacy .conf bridge)")

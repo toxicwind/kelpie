@@ -1,0 +1,13 @@
+groups=(working-wuff)
+pkgname=working-wuff-portal
+pkgver=1.0
+pkgrel=3
+pkgdesc='Working Wuff XDG Desktop Portals'
+arch=(any)
+license=(None)
+depends=(
+  xdg-desktop-portal
+  xdg-desktop-portal-kde
+  xdg-desktop-portal-gtk
+  xdg-desktop-portal-hyprland
+)

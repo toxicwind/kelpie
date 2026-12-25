@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# pens-end4 — self-test gate (PASS/FAIL).
+# Validates the declarative dotfiles manifest (install.conf.yaml) parses as YAML
+# and the required entry scripts exist. Structural — never applies anything.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== pens-end4 check: start =="
+fail=0
+
+if ! python3 -c "import yaml,sys; yaml.safe_load(open('install.conf.yaml')); print('OK install.conf.yaml YAML-valid')" 2>/dev/null; then
+  # fallback: python3 may lack pyyaml — try node + js-yaml, or rubygem if present
+  if command -v ruby >/dev/null 2>&1 && ruby -ryaml -e 'YAML.load_file("install.conf.yaml"); puts "OK install.conf.yaml YAML-valid (ruby)"' 2>/dev/null; then
+    :
+  else
+    echo "FAIL: install.conf.yaml not parseable as YAML (need pyyaml, js-yaml, or ruby)"; fail=1
+  fi
+fi
+
+for f in scripts/apply-keyring-pam.sh README.md; do
+  [ -f "$f" ] || { echo "FAIL: missing $f"; fail=1; }
+done
+
+if [ "$fail" -eq 1 ]; then echo "== pens-end4 check: FAIL =="; exit 1; fi
+echo "== pens-end4 check: PASS =="
+exit 0

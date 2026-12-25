@@ -1,0 +1,21 @@
+groups=(working-wuff)
+pkgname=working-wuff-basic
+pkgver=1.0
+pkgrel=3
+pkgdesc='Working Wuff Basic Dependencies'
+arch=(any)
+license=(None)
+depends=(
+  bc
+  coreutils
+  cliphist
+  cmake
+  curl
+  wget
+  ripgrep
+  jq
+  xdg-user-dirs
+  # Used in install script
+  rsync
+  go-yq # https://github.com/mikefarah/yq
+)

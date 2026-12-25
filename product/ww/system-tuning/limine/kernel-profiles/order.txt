@@ -1,0 +1,6 @@
+bore
+bore-madvise
+main
+main-nvreg
+server
+backup-server
