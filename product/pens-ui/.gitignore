@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+target/
+.env
+.env.*
+*.pem
+*.key
+*.bak*
+*.sqlite-wal
+*.sqlite-shm
+.DS_Store

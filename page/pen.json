@@ -1,0 +1,18 @@
+{
+  "id": "kelpie",
+  "name": "kelpie",
+  "hex": "#38bdf8",
+  "status": "active",
+  "summary": "Desktop shell pack: compositor config, env doctrine, deploy engine, and doctor.",
+  "products": [
+    "coat",
+    "fetch",
+    "kennel",
+    "pens-ui",
+    "waterbowl",
+    "whistle",
+    "ww"
+  ],
+  "agents": [],
+  "domains": []
+}

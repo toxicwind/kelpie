@@ -44,7 +44,7 @@ Auto-backfilled from git history 2026-11-02 (real commits only).
 ## 2026-09-19
 - quickshell rework: theme + hypr color follow-ups (66eb4c61)
 - wallpaper: non-blocking upscale notify in switchwall.sh (detached-pipeline wedge fix) (a7228337)
-- kernel-profiles: fix QML — Process/StdioCollector need Quickshell.Io import (0fddf336)
+- kernel-profiles: fix QML -- Process/StdioCollector need Quickshell.Io import (0fddf336)
 - kernel-profiles: reactive drift classification (DRIFT_EXPLAINED) (2014e4e2)
 - merge origin/main (kernel-profiles lane-1 work, no overlap) (3a38c4ba)
 - wallpaper-ml: WPML_PROVIDER override, CPU crop policy, provenance docs (94bede12)
