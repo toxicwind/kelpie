@@ -13,17 +13,10 @@ set -euo pipefail
 # Configuration
 # ============================================================================
 
-<<<<<<< HEAD
-KERNEL_PROFILES_DIR="/home/toxic/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/profiles"
-GLOBAL_CONF="/home/toxic/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/global.conf"
-RENDER_SCRIPT="/home/toxic/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/render.sh"
-DETECT_SCRIPT="/home/toxic/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/detect.sh"
-=======
-KERNEL_PROFILES_DIR="/home/toxic/pens/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/profiles"
-GLOBAL_CONF="/home/toxic/pens/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/global.conf"
-RENDER_SCRIPT="/home/toxic/pens/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/render.sh"
-DETECT_SCRIPT="/home/toxic/pens/pens/kelpie/products/ww/system-tuning/limine/kernel-profiles/detect.sh"
->>>>>>> origin/main
+KERNEL_PROFILES_DIR="/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/profiles"
+GLOBAL_CONF="/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/global.conf"
+RENDER_SCRIPT="/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/render.sh"
+DETECT_SCRIPT="/home/toxic/pens/kelpie/product/ww/system-tuning/limine/kernel-profiles/detect.sh"
 
 # Current profile
 CURRENT_PROFILE=""
